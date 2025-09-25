@@ -24,6 +24,8 @@ import DynamicPage from "./pages/DynamicPage";
 import Events from "./pages/Events";
 import React from "react";
 import AdminLoginAccess from "./pages/AdminLoginAccess";
+import ScrollProgressBar from "@/components/ui/scroll-progress";
+import BackToTop from "@/components/ui/back-to-top";
 
 const queryClient = new QueryClient();
 
@@ -73,6 +75,8 @@ const App = () => (
 				<AuthProvider>
 					<SiteConfigProvider>
 						<div className="flex flex-col min-h-screen">
+						<ScrollProgressBar />
+t						<BackToTop />
 							<AnnouncementBar />
 							<Navbar />
 							<SEO />

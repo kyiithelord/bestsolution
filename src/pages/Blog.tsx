@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { Calendar, User, ArrowRight, Clock, Tag } from "lucide-react";
 import { useSiteConfig } from "@/lib/site-config";
 import PageRenderer from "@/components/PageRenderer";
+import Reveal from "@/components/ui/reveal";
+import TiltCard from "@/components/ui/tilt-card";
 
 const Blog = () => {
   const { config } = useSiteConfig();
@@ -120,14 +122,16 @@ const Blog = () => {
       <section className="py-20 bg-section-gradient">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-4">Tech Insights</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            <Reveal as="div">
+              <Badge variant="secondary" className="mb-4">Tech Insights</Badge>
+            </Reveal>
+            <Reveal as="h1" className="text-4xl md:text-5xl font-bold text-foreground mb-6" delayMs={50}>
               IT Insights & Industry News
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            </Reveal>
+            <Reveal as="p" className="text-xl text-muted-foreground leading-relaxed" delayMs={120}>
               Stay informed with the latest trends, best practices, and insights from the world of technology. 
               Our expert team shares valuable knowledge to help your business thrive.
-            </p>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -137,6 +141,8 @@ const Blog = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-foreground mb-8">Featured Article</h2>
+            <Reveal as="div">
+            <TiltCard className="rounded-xl">
             <Card className="shadow-card border-0 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                 <div className="aspect-video lg:aspect-auto relative">
@@ -188,6 +194,8 @@ const Blog = () => {
                 </div>
               </div>
             </Card>
+            </TiltCard>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -206,8 +214,10 @@ const Blog = () => {
 
           {/* Blog Posts */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post) => (
-              <Card key={post.id} className="shadow-card border-0 overflow-hidden">
+            {blogPosts.map((post, idx) => (
+              <Reveal key={post.id} as="div" delayMs={idx * 70}>
+              <TiltCard className="rounded-xl">
+              <Card className="shadow-card border-0 overflow-hidden">
                 <div className="aspect-video bg-muted relative">
                   <img 
                     src={post.image} 
@@ -261,6 +271,8 @@ const Blog = () => {
                   </Button>
                 </CardContent>
               </Card>
+              </TiltCard>
+              </Reveal>
             ))}
           </div>
         </div>

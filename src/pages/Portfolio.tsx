@@ -8,6 +8,8 @@ const portfolioHero = "https://images.unsplash.com/photo-1488590528505-98d2b5aba
 import { ExternalLink, Calendar, Users, Award, ArrowRight, Lightbulb, Phone } from "lucide-react";
 import { useSiteConfig } from "@/lib/site-config";
 import PageRenderer from "@/components/PageRenderer";
+import Reveal from "@/components/ui/reveal";
+import TiltCard from "@/components/ui/tilt-card";
 
 const Portfolio = () => {
   const { config } = useSiteConfig();
@@ -159,15 +161,17 @@ const Portfolio = () => {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-4">Our Work</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            <Reveal as="div">
+              <Badge variant="secondary" className="mb-4">Our Work</Badge>
+            </Reveal>
+            <Reveal as="h1" className="text-4xl md:text-5xl font-bold text-foreground mb-6" delayMs={50}>
               Successful IT Projects & Case Studies
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+            </Reveal>
+            <Reveal as="p" className="text-xl text-muted-foreground leading-relaxed mb-8" delayMs={120}>
               Explore our portfolio of successful IT implementations, from network overhauls to custom software development. 
               Each project showcases our commitment to delivering exceptional results.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </Reveal>
+            <Reveal as="div" className="flex flex-col sm:flex-row gap-4 justify-center" delayMs={180}>
               <Button size="lg" asChild>
                 <Link to="/contact">
                   Start Your Project
@@ -180,7 +184,7 @@ const Portfolio = () => {
                   <Lightbulb className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -315,27 +319,31 @@ const Portfolio = () => {
       <section className="py-12 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">What Our Clients Say</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <Reveal as="h2" className="text-3xl font-bold text-foreground mb-4">What Our Clients Say</Reveal>
+            <Reveal as="p" className="text-muted-foreground max-w-2xl mx-auto" delayMs={60}>
               Don't just take our word for it. Here's what our satisfied clients have to say about our work.
-            </p>
+            </Reveal>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="shadow-card border-0">
-                <CardContent className="pt-6">
-                  <div className="flex mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Award key={i} className="h-4 w-4 text-primary fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground mb-4 italic">"{testimonial.content}"</p>
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}, {testimonial.company}</p>
-                  </div>
-                </CardContent>
-              </Card>
+              <Reveal key={index} as="div" delayMs={index * 80}>
+                <TiltCard className="rounded-xl">
+                  <Card className="shadow-card border-0">
+                    <CardContent className="pt-6">
+                      <div className="flex mb-4">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Award key={i} className="h-4 w-4 text-primary fill-current" />
+                        ))}
+                      </div>
+                      <p className="text-muted-foreground mb-4 italic">"{testimonial.content}"</p>
+                      <div>
+                        <p className="font-semibold text-foreground">{testimonial.name}</p>
+                        <p className="text-sm text-muted-foreground">{testimonial.role}, {testimonial.company}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TiltCard>
+              </Reveal>
             ))}
           </div>
         </div>

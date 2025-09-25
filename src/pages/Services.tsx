@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { useSiteConfig } from "@/lib/site-config";
 import PageRenderer from "@/components/PageRenderer";
+import Reveal from "@/components/ui/reveal";
+import TiltCard from "@/components/ui/tilt-card";
 
 const Services = () => {
   const { config } = useSiteConfig();
@@ -119,15 +121,17 @@ const Services = () => {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-4">Our Services</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            <Reveal as="div">
+              <Badge variant="secondary" className="mb-4">Our Services</Badge>
+            </Reveal>
+            <Reveal as="h1" className="text-4xl md:text-5xl font-bold text-foreground mb-6" delayMs={50}>
               Comprehensive IT Solutions for Your Business
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+            </Reveal>
+            <Reveal as="p" className="text-xl text-muted-foreground leading-relaxed mb-8" delayMs={120}>
               From network infrastructure to cybersecurity, we provide the complete range of IT services 
               your business needs to thrive in today's digital landscape.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </Reveal>
+            <Reveal as="div" className="flex flex-col sm:flex-row gap-4 justify-center" delayMs={180}>
               <Button size="lg" asChild>
                 <Link to="/contact">
                   Get Started Today
@@ -140,7 +144,7 @@ const Services = () => {
                   <Briefcase className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -210,17 +214,17 @@ const Services = () => {
       <section className="py-12 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose Our Services?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <Reveal as="h2" className="text-3xl font-bold text-foreground mb-4">Why Choose Our Services?</Reveal>
+            <Reveal as="p" className="text-muted-foreground max-w-2xl mx-auto" delayMs={60}>
               We deliver exceptional value through our comprehensive approach to IT service delivery.
-            </p>
+            </Reveal>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((benefit, index) => (
-              <div key={index} className="flex items-center space-x-3">
+              <Reveal key={index} as="div" className="flex items-center space-x-3" delayMs={index * 60}>
                 <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
                 <span className="text-foreground">{benefit}</span>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -230,10 +234,10 @@ const Services = () => {
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Our Service Process</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <Reveal as="h2" className="text-3xl font-bold text-foreground mb-4">Our Service Process</Reveal>
+            <Reveal as="p" className="text-muted-foreground max-w-2xl mx-auto" delayMs={60}>
               We follow a proven methodology to ensure successful project delivery and ongoing satisfaction.
-            </p>
+            </Reveal>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
@@ -242,13 +246,13 @@ const Services = () => {
               { step: "03", title: "Implementation", description: "We execute the plan with minimal disruption to your business operations." },
               { step: "04", title: "Support", description: "Ongoing monitoring, maintenance, and support to ensure optimal performance." }
             ].map((process, index) => (
-              <div key={index} className="text-center">
+              <Reveal key={index} as="div" className="text-center" delayMs={index * 70}>
                 <div className="w-16 h-16 bg-hero-gradient text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   {process.step}
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">{process.title}</h3>
                 <p className="text-muted-foreground text-sm">{process.description}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
