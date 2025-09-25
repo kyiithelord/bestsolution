@@ -1,0 +1,238 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Link, Navigate } from "react-router-dom";
+import ParticleBackground from "@/components/ui/particle-background";
+// import FloatingCard from "@/components/ui/floating-card";
+import AnimatedButton from "@/components/ui/animated-button";
+// import EventCard from "@/components/EventCard";
+// import { mockEvents } from "@/data/events";
+import { 
+  Shield, 
+  Cloud, 
+  Code, 
+  Network, 
+  HeadphonesIcon,
+  ArrowRight,
+  CheckCircle,
+  Star
+} from "lucide-react";
+import heroImage from "@/assets/hero-image.jpg";
+import servicesImage from "@/assets/services-image.jpg";
+import { useAuth } from "@/lib/auth";
+import { useSiteConfig } from "@/lib/site-config";
+import PageRenderer from "@/components/PageRenderer";
+
+const Home = () => {
+  const { isSetupNeeded } = useAuth();
+  // Default admin is seeded on first load; do not redirect to login
+  const { config } = useSiteConfig();
+  const override = (config.pages || []).find((p) => p.slug === "home" && (p.sections?.length || 0) > 0);
+  if (override) return <PageRenderer page={override} />;
+
+  const services = [
+    {
+      icon: Network,
+      title: "Network Setup & Maintenance",
+      description: "Professional network infrastructure design, installation, and ongoing maintenance services."
+    },
+    {
+      icon: Code,
+      title: "Software Development",
+      description: "Custom software solutions tailored to your business needs and requirements."
+    },
+    {
+      icon: Shield,
+      title: "Cybersecurity Solutions",
+      description: "Comprehensive security solutions to protect your business from digital threats."
+    },
+    {
+      icon: Cloud,
+      title: "Cloud Services",
+      description: "Cloud migration, management, and optimization services for modern businesses."
+    },
+    {
+      icon: HeadphonesIcon,
+      title: "IT Support",
+      description: "24/7 remote and onsite IT support to keep your business running smoothly."
+    }
+  ];
+
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      role: "CEO, Digital Marketing Agency",
+      content: "TechSolutions transformed our IT infrastructure. Their expertise and support have been invaluable to our growth.",
+      rating: 5
+    },
+    {
+      name: "Mike Chen",
+      role: "CTO, StartupTech",
+      content: "Outstanding cybersecurity implementation. We feel completely secure knowing our data is protected.",
+      rating: 5
+    },
+    {
+      name: "Emily Rodriguez",
+      role: "Operations Manager, RetailCorp",
+      content: "Their 24/7 support team is incredibly responsive. Any IT issues are resolved quickly and professionally.",
+      rating: 5
+    }
+  ];
+
+  const benefits = [
+    "Expert IT professionals with 10+ years experience",
+    "24/7 technical support and monitoring",
+    "Customized solutions for your business needs",
+    "Competitive pricing with transparent costs"
+  ];
+
+  // const featuredEvents = mockEvents.filter(event => event.featured).slice(0, 3);
+
+  return (
+    <div className="min-h-screen relative">
+      <ParticleBackground />
+      
+      {/* Hero Section */}
+      <section className="relative bg-hero-gradient text-white py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+                Professional IT Services
+              </Badge>
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+                Your Trusted IT Solutions Partner
+              </h1>
+              <p className="text-xl text-white/90 leading-relaxed">
+                Comprehensive IT services to drive your business forward. From network setup to cybersecurity, 
+                we provide the expertise you need to succeed in the digital world.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link to="/contact">
+                  <AnimatedButton size="lg" variant="secondary" shimmer magnetic>
+                    Get Free Consultation
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </AnimatedButton>
+                </Link>
+                <Link to="/events">
+                  <AnimatedButton size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary" glow>
+                    View Events
+                  </AnimatedButton>
+                </Link>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="relative rounded-2xl overflow-hidden shadow-elegant">
+                <img 
+                  src={heroImage} 
+                  alt="Professional IT team" 
+                  className="w-full h-[400px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+              </div>
+              <div className="absolute -bottom-6 -left-6 bg-white text-primary p-4 rounded-xl shadow-card">
+                <div className="text-2xl font-bold">150+</div>
+                <div className="text-sm text-muted-foreground">Happy Clients</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-16 bg-section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose TechSolutions?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              We combine technical expertise with exceptional service to deliver IT solutions that drive real business results.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {benefits.map((benefit, index) => (
+              <div key={index} className="flex items-center space-x-3">
+                <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
+                <span className="text-foreground">{benefit}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-foreground mb-6">
+                Comprehensive IT Services for Modern Businesses
+              </h2>
+              <p className="text-muted-foreground mb-8 leading-relaxed">
+                From network infrastructure to cybersecurity, we offer a complete range of IT services 
+                designed to streamline your operations and protect your digital assets.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {services.slice(0, 4).map((service, index) => {
+                  const Icon = service.icon;
+                  return (
+                    <div key={index} className="space-y-3">
+                      <Icon className="h-8 w-8 text-primary" />
+                      <h3 className="font-semibold text-foreground">{service.title}</h3>
+                      <p className="text-sm text-muted-foreground">{service.description}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              <Link to="/services">
+                <Button className="mt-8">
+                  View All Services
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+            <div className="relative">
+              <img 
+                src={servicesImage} 
+                alt="IT Services" 
+                className="rounded-2xl shadow-elegant w-full h-[500px] object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-16 bg-section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-foreground mb-4">What Our Clients Say</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Hear from businesses that trust us to manage their IT needs.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[1,2,3].map((i) => (
+              <Card key={i} className="shadow-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Star className="w-5 h-5 text-yellow-500" />
+                    Excellent Service
+                  </CardTitle>
+                  <CardDescription>Top-notch IT support and solutions.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">
+                    Their team is highly professional and responsive. They helped us optimize our infrastructure.
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
